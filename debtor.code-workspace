@@ -1,0 +1,26 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../debt-management/app"
+		},
+		{
+			"path": "../debt-management/components"
+		},
+		{
+			"path": "../debt-management/hooks"
+		},
+		{
+			"path": "../debt-management/lib"
+		},
+		{
+			"path": "../debt-management/public"
+		},
+		{
+			"path": "../debt-management/styles"
+		}
+	],
+	"settings": {}
+}
