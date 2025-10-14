@@ -2,12 +2,18 @@
 
 import * as React from "react"
 import * as RechartsPrimitive from "recharts"
+<<<<<<< HEAD
+=======
+import type { TooltipProps } from "recharts"
+import type { NameType, ValueType } from "recharts/types/component/DefaultTooltipContent"
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7
 
 import { cn } from "@/lib/utils"
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
 
+<<<<<<< HEAD
 export type ChartConfig = {
   [k in string]: {
     label?: React.ReactNode
@@ -31,6 +37,26 @@ function useChart() {
     throw new Error("useChart must be used within a <ChartContainer />")
   }
 
+=======
+interface ChartConfig {
+  [key: string]: {
+    label: string
+    color: string
+  }
+}
+
+interface ChartContextValue {
+  config: ChartConfig
+}
+
+const ChartContext = React.createContext<ChartContextValue | undefined>(undefined)
+
+function useChartContext() {
+  const context = React.useContext(ChartContext)
+  if (!context) {
+    throw new Error("Chart components must be used within a ChartContainer")
+  }
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7
   return context
 }
 
@@ -38,14 +64,35 @@ const ChartContainer = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & {
     config: ChartConfig
+<<<<<<< HEAD
     children: React.ComponentProps<
       typeof RechartsPrimitive.ResponsiveContainer
     >["children"]
+=======
+    children: React.ReactNode
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7
   }
 >(({ id, className, children, config, ...props }, ref) => {
   const uniqueId = React.useId()
   const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`
 
+<<<<<<< HEAD
+=======
+  // Set CSS variables for chart colors
+  React.useEffect(() => {
+    const root = document.documentElement
+    Object.entries(config).forEach(([key, value]) => {
+      root.style.setProperty(`--color-${key}`, value.color)
+    })
+
+    return () => {
+      Object.keys(config).forEach((key) => {
+        root.style.removeProperty(`--color-${key}`)
+      })
+    }
+  }, [config])
+
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7
   return (
     <ChartContext.Provider value={{ config }}>
       <div
@@ -53,6 +100,7 @@ const ChartContainer = React.forwardRef<
         ref={ref}
         className={cn(
           "flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
+<<<<<<< HEAD
           className
         )}
         {...props}
@@ -61,22 +109,37 @@ const ChartContainer = React.forwardRef<
         <RechartsPrimitive.ResponsiveContainer>
           {children}
         </RechartsPrimitive.ResponsiveContainer>
+=======
+          className,
+        )}
+        {...props}
+      >
+        {children}
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7
       </div>
     </ChartContext.Provider>
   )
 })
 ChartContainer.displayName = "Chart"
 
+<<<<<<< HEAD
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(
     ([_, config]) => config.theme || config.color
   )
 
   if (!colorConfig.length) {
+=======
+function ChartTooltipContent({ active, payload, label }: TooltipProps<ValueType, NameType>) {
+  const { config } = useChartContext()
+
+  if (!active || !payload || !payload.length) {
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7
     return null
   }
 
   return (
+<<<<<<< HEAD
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
@@ -307,10 +370,27 @@ const ChartLegendContent = React.forwardRef<
                 />
               )}
               {itemConfig?.label}
+=======
+    <div className="rounded-lg border bg-background p-2 shadow-sm">
+      <div className="text-xs font-medium">{label}</div>
+      <div className="mt-1 space-y-0.5">
+        {payload.map((item, index) => {
+          const dataKey = item.dataKey as string
+          const configItem = config[dataKey]
+
+          if (!configItem) return null
+
+          return (
+            <div key={index} className="flex items-center gap-1 text-xs">
+              <div className="h-2 w-2 rounded-full" style={{ backgroundColor: configItem.color }} />
+              <span className="font-medium">{configItem.label}:</span>
+              <span>${Number(item.value).toFixed(2)}</span>
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7
             </div>
           )
         })}
       </div>
+<<<<<<< HEAD
     )
   }
 )
@@ -363,3 +443,16 @@ export {
   ChartLegendContent,
   ChartStyle,
 }
+=======
+    </div>
+  )
+}
+
+ChartTooltipContent.displayName = "ChartTooltip"
+
+const ChartTooltip = RechartsPrimitive.Tooltip
+
+const ChartLegend = RechartsPrimitive.Legend
+
+export { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend }
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7

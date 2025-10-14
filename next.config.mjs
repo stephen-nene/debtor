@@ -11,4 +11,8 @@ const nextConfig = {
   },
 }
 
+<<<<<<< HEAD
 export default nextConfig
+=======
+export default nextConfig
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7

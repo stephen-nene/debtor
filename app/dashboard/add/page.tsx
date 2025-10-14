@@ -12,7 +12,11 @@ export default function AddDebtPage() {
 
   useEffect(() => {
     if (!isAuthenticated) {
+<<<<<<< HEAD
       router.push("/")
+=======
+      router.push("/login")
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7
     }
   }, [isAuthenticated, router])
 
@@ -24,7 +28,14 @@ export default function AddDebtPage() {
     <div className="min-h-screen bg-background">
       <DashboardHeader />
       <main className="container mx-auto p-4 md:p-6">
+<<<<<<< HEAD
         <h1 className="mb-6 text-2xl font-bold">Add New Debt</h1>
+=======
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold">Add New Debt</h1>
+          <p className="text-muted-foreground">Record a new debt in your portfolio</p>
+        </div>
+>>>>>>> df5b0ebe8843ea416d176db39fd1aea41a8f11a7
         <DebtForm />
       </main>
     </div>
